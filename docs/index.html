@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稳态插件 v7 下载</title>
+<style>
+  :root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--sub:#7d7973;--line:#e6e3dc;--accent:#2f2d2a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;
+        box-shadow:0 8px 28px rgba(28,27,25,.06)}
+  h1{font-size:19px;margin:0 0 6px;letter-spacing:.02em}
+  .sub{font-size:13px;color:var(--sub);line-height:1.7;margin:0 0 22px}
+  .meta{font-size:12px;color:var(--sub);display:flex;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--line);
+        border-bottom:1px dashed var(--line);margin-bottom:22px}
+  button{width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;padding:15px 0;
+         font-family:inherit;letter-spacing:.03em}
+  button:active{opacity:.86}
+  .tip{font-size:12px;color:var(--sub);line-height:1.8;margin:18px 0 0}
+  .ok{font-size:13px;color:#2f6b46;margin-top:14px;min-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>稳态插件 v7</h1>
+  <p class="sub">请求体积超限自动压缩、工具结果截断、旧图片降级、失败自动降档重试。不改界面。</p>
+  <div class="meta"><span>steady-v7.js</span><span id="size">—</span></div>
+  <button id="dl">下载为 .js 文件</button>
+  <div class="ok" id="msg"></div>
+  <p class="tip">下载后在扩展插件页选择该文件添加，装完从最近任务里划掉 App 再重新打开，插件才会重新注入。</p>
+</div>
+<script>
+  var btn = document.getElementById('dl');
+  var msg = document.getElementById('msg');
+  var sizeEl = document.getElementById('size');
+  var TEXT = '';
+  fetch('./steady-v7.js').then(function (r) { return r.text(); }).then(function (t) {
+    TEXT = t;
+    sizeEl.textContent = (t.length / 1024).toFixed(1) + ' KB';
+  }).catch(function () { sizeEl.textContent = '读取失败'; });
+
+  btn.addEventListener('click', function () {
+    if (!TEXT) { msg.textContent = '还没准备好，等一秒再点'; return; }
+    var blob = new Blob([TEXT], { type: 'text/javascript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'steady-v7.js';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    msg.textContent = '已开始下载';
+  });
+</script>
+</body>
+</html>
